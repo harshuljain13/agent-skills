@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Cursor IDE (generated rules — installed by skill-installer, not committed)
+.cursor/
+
+# Windsurf IDE
+.windsurf/
+
+# GitHub Copilot instructions (installed by skill-installer)
+.github/instructions/
+
+# Continue.dev
+.continue/
+
+# Build artifacts
+**/build/
+**/dist/
+**/skill_installer.egg-info/
+
+# Local config (has secrets — never commit)
+.env
+*.env.local
+~/.config/skill-installer/
+
+# Notion token / API keys
+.secrets
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+*.DS_Store
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
