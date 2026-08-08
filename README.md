@@ -11,7 +11,13 @@ agent-skills/
 │   ├── eb1a-judging/            # Hackathon judge outreach + EB1A evidence
 │   ├── talks-and-proposals/     # CFP drafts → Notion CFP database
 │   ├── deep-dive/               # System design, articles, Substack prep → Notion
-│   └── spec-dev/                # Spec-driven dev (requirements → spec → tasks)
+│   ├── spec-dev/                # Spec-driven dev (requirements → spec → tasks)
+│   ├── excalidraw/              # Create .excalidraw diagrams from a description
+│   ├── mermaid-beautify/        # Style/prettify raw Mermaid diagrams
+│   ├── slm-from-scratch/        # Train a domain SLM from scratch (playbook + templates)
+│   ├── slm-training-and-data/   # Deep dive: SLM data collection/curation + training engineering
+│   ├── voice-agent/             # Build a streaming, low-latency voice agent (ASR→RAG→LLM→tools→TTS)
+│   └── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I) → milestones, evals, report
 │
 └── skill-installer/             # CLI to install skills across AI platforms
 ```
@@ -27,6 +33,12 @@ Each skill is a `SKILL.md` file with YAML frontmatter and Markdown instructions.
 | `talks-and-proposals` | Writes CFP submissions (talks, workshops, demos, papers); creates Notion entries |
 | `deep-dive` | Structures system design dives, article notes, Substack drafts; captures to Notion |
 | `spec-dev` | Spec-driven development: `requirements.md` → `spec.md` → `tasks.md` |
+| `excalidraw` | Creates clean `.excalidraw` diagrams (architecture, flowcharts, system design) from a description |
+| `mermaid-beautify` | Beautifies raw Mermaid diagrams — pastel colors, bold fonts, clean `.mmd` output |
+| `slm-from-scratch` | Domain-agnostic playbook + templates to pretrain a small language model from scratch on rented GPUs |
+| `slm-training-and-data` | Advanced deep dive on the two hardest SLM stages: data collection/curation (sourcing, blending, tokenizer, sharded tokenization) and training engineering (DDP loop, sweeps, SFT, eval) |
+| `voice-agent` | Build a production, low-latency streaming voice agent — ASR→RAG→LLM→tools→TTS with barge-in, VAD endpointing, memory, and a first-class latency budget |
+| `applied-science-team` | Spin up a multi-agent applied-science research team (1 Chief AI Applied Scientist + 1 AS-III + 2 AS-II + 2 AS-I) that decomposes a research problem into iterative milestones, runs parallel experiment tracks, adversarially verifies results, and ships an honest report |
 
 ## Skill Installer
 
