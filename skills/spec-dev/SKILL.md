@@ -6,7 +6,8 @@ description: >
   "spec this out", "write a spec for X", "requirements for X", "let's plan X properly",
   "create the spec", "write requirements.md", "tasks.md", "spec.md", or any request
   to plan a project or feature before building. The output is a .spec-dev/ folder with
-  requirements → spec → tasks, then optionally logged to Notion.
+  requirements → spec → tasks. At the start, ask where to document (local or Notion);
+  if Notion, publish the docs as separate sub-pages plus a task board on the given page.
 ---
 
 # Spec-Driven Development Skill
@@ -23,7 +24,33 @@ No code until tasks.md is finalized.
 └── tasks.md          ← What exactly needs to be built, in what order?
 ```
 
-Once all three are done and Harshul signs off, proposals/plans go into Notion.
+Drafting always happens locally in `.spec-dev/` for fast iteration. Where the
+**finalized** docs live is Harshul's choice — ask up front (Step 0). Once all
+three are signed off, they either stay local or get published to Notion.
+
+---
+
+## Step 0: Choose where to document (ask first)
+
+Before writing anything, ask Harshul where the finalized spec docs should live:
+
+> "Where should I document this spec dev — **local** (`.spec-dev/` folder only)
+> or **Notion**? If Notion, paste the Notion page link and I'll create the
+> requirements, design, and task board on that page."
+
+**If local** → skip Notion publishing (Step 4). The three markdown files in
+`.spec-dev/` are the source of truth.
+
+**If Notion**:
+- Ask for the **Notion page link** — the parent page everything hangs off of.
+- Call `notion-fetch` on that link to confirm it resolves and grab its page ID.
+- Drafting still happens locally in `.spec-dev/`. On sign-off, publish per Step 4:
+  requirements and design/spec become **separate sub-pages** under the parent, and
+  tasks become a **task board** (database) on that same page.
+- After publishing, the Notion **task board is the source of truth for task
+  status** — update it there as work progresses, not the local `tasks.md`.
+
+Record the choice (and the Notion page link/ID) so later steps route correctly.
 
 ---
 
@@ -150,39 +177,73 @@ Only write this after spec.md is finalized.
 **Task quality bar**: Each task should be completable in one focused session (2-4 hours max).
 If a task would take longer, break it down.
 
+If Notion was chosen in Step 0, each `Phase` becomes the `Phase` select and each
+checkbox becomes a row on the Notion task board (Step 4) — the checkbox legend
+above maps directly to the board's `Status` values.
+
 ---
 
-## Step 4: Log to Notion (when finalized)
+## Step 4: Publish to Notion (only if Notion was chosen in Step 0)
 
-Once requirements, spec, and tasks are signed off, the project goes into Notion.
+Skip this whole step if Harshul chose **local** in Step 0.
 
-Depending on what it is:
+If **Notion** was chosen, once requirements, spec, and tasks are signed off,
+publish everything onto the Notion **parent page** Harshul gave (the link from
+Step 0). The layout on that page:
 
-**If it's a talk/paper proposal**:
-→ Create entry in CFP DB (`collection://1b4e2e4a-acb4-804e-9047-000bf8dade67`)
-→ Tag with conference/event name
-→ Body: paste the abstract + outline from spec.md
+```
+<parent page from Step 0>
+├── Requirements     ← sub-page  (contents of requirements.md)
+├── Design / Spec    ← sub-page  (contents of spec.md)
+└── Tasks            ← task board / database  (rows from tasks.md, status tracked here)
+```
 
-**If it's a research/learning project**:
-→ Create entry in Notes DB (`collection://9883f279-86ea-4d45-a916-2fe9f0fc32ad`)
-→ Set Status to `In progress`
-→ Link to `Personal projects` if it belongs to a project
-→ Body: paste spec summary and key decisions
+**1. Requirements + Design as separate sub-pages**
+- `notion-fetch` the parent page (from Step 0) to confirm the page ID.
+- `notion-create-pages` with the parent as the destination, creating two child
+  pages: **"Requirements"** (body = requirements.md) and **"Design / Spec"**
+  (body = spec.md). Convert the markdown faithfully — keep headings and lists.
 
-Use `notion-create-pages` for either.
+**2. Tasks as a task board on the same parent page**
+- `notion-create-database` as a child of the parent page, titled **"Tasks"**,
+  with these properties:
+  - `Task` (title) — the task text
+  - `Phase` (select) — the phase name from tasks.md (Phase 1, Phase 2, …)
+  - `Status` (select) — `Not started` · `In progress` · `Done` · `Blocked`
+  - `Notes` (text) — optional, for sequencing rationale / blockers
+- Then `notion-create-pages` (one row per task) into that database, mapping each
+  `tasks.md` checkbox to a row: `[ ]` → `Not started`, `[x]` → `In progress`,
+  `[✓]` → `Done`; items under "Blocked by" → `Blocked`.
+
+**3. Status is tracked in Notion from here on**
+- The Notion task board is now the source of truth for task status. As work
+  progresses, update rows with `notion-update-page` (flip `Status` to
+  `In progress` / `Done`). Don't hand-maintain checkboxes in the local
+  `tasks.md` in parallel — mention that the board is authoritative.
+
+> If a Notion page/database from a previous run already exists on the parent,
+> `notion-fetch` / `notion-search` first and update in place instead of creating
+> duplicates.
+
+**Optional cross-link**: if the project also belongs in a second-brain database
+(a talk/paper → CFP DB, or a research project → Notes DB), also create that entry
+per the `notion` routing skill and link it to the parent page. This is in
+addition to — not a replacement for — the sub-pages + task board above.
 
 ---
 
 ## Workflow Summary
 
 ```
+0. Choose location  →  local or Notion?  (if Notion, get the page link)
 1. requirements.md  →  Harshul reviews  →  approved?
 2. spec.md          →  Harshul reviews  →  approved?
 3. tasks.md         →  Harshul reviews  →  approved?
-4. Build            →  work through tasks.md phase by phase
-5. Log to Notion    →  when finalized or shipped
+4. Publish          →  if Notion: Requirements + Design sub-pages + Tasks board
+5. Build            →  work through tasks phase by phase
+                       (status tracked on the Notion task board if Notion)
 ```
 
-No step can be skipped. If requirements aren't clear, don't write the spec.
+Steps 1-3 can't be skipped. If requirements aren't clear, don't write the spec.
 If the spec has open decisions, don't write tasks. The three docs force clarity
 before code.
