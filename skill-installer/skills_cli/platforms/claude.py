@@ -36,13 +36,16 @@ class ClaudePlatform(Platform):
             # Copy SKILL.md verbatim — format is already correct
             shutil.copy2(skill.source_path, dest)
 
-            # Copy references/ folder if present
-            ref_src = skill.source_path.parent / "references"
-            if ref_src.exists():
-                ref_dst = dest.parent / "references"
-                if ref_dst.exists():
-                    shutil.rmtree(ref_dst)
-                shutil.copytree(ref_src, ref_dst)
+            # Copy bundled resource folders if present. These are the three
+            # standard skill resource dirs; without them a skill that references
+            # a bundled template or script would be broken after install.
+            for sub in ("references", "assets", "scripts"):
+                sub_src = skill.source_path.parent / sub
+                if sub_src.exists():
+                    sub_dst = dest.parent / sub
+                    if sub_dst.exists():
+                        shutil.rmtree(sub_dst)
+                    shutil.copytree(sub_src, sub_dst)  # copy2 preserves exec bit
 
             return self._ok(skill, dest)
         except Exception as exc:

@@ -35,6 +35,9 @@ ENV/
 # Cursor IDE (generated rules — installed by skill-installer, not committed)
 .cursor/
 
+# Serena MCP tool metadata (project index/cache — not committed)
+.serena/
+
 # Windsurf IDE
 .windsurf/
 

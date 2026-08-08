@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+
+% ---------- Fonts (Libertine serif body + Biolinum sans headings) ----------
+% This pairing reads modern and polished. Do not swap to Computer Modern (flat) or
+% Times (conference-paper look) unless the user specifically asks.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+
+% ---------- Layout ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+% ---------- Palette (neutral default: charcoal headings, slate-blue links) ----------
+% To brand it for a school, change \accent to the school color (e.g. NYU violet 57068C).
+\definecolor{accent}{HTML}{222222}   % headings + rules
+\definecolor{ink}{HTML}{222222}      % subsection text
+\definecolor{soft}{HTML}{5B5B5B}     % muted captions / kicker
+\definecolor{link}{HTML}{35577D}     % muted slate blue for links + tier labels
+\definecolor{rule}{HTML}{CFCFCF}     % thin rules + box frame
+\definecolor{fillbox}{HTML}{F4F4F5}  % glance-box background
+
+% ============================================================
+% ==== EDIT THESE ============================================
+% ============================================================
+\newcommand{\PropTitle}{Workshop Title Goes Here}
+\newcommand{\PropSubtitle}{An outcome-forward one-line subtitle}
+\newcommand{\PropKicker}{A Graduate Guest Workshop, Two Hours, Hands-On}
+\newcommand{\PropShortTitle}{Short Title}          % running header, left
+\newcommand{\PropDocType}{Guest Workshop Proposal} % running header, right
+\newcommand{\PropSpeakerLine}{\textbf{Full Name}, \; Title at Company, \; University Alum}
+\newcommand{\PropLinkAUrl}{https://github.com/username}
+\newcommand{\PropLinkAText}{github.com/username}
+\newcommand{\PropLinkBUrl}{https://github.com/username/repo}
+\newcommand{\PropLinkBText}{Handbook: repo-name (NNN+ stars)}
+\newcommand{\PropPreparedFor}{Prof.\ Firstname Lastname, University Name}
+\newcommand{\PropDate}{Month D, YYYY}
+% ============================================================
+
+\hypersetup{
+  colorlinks=true, linkcolor=link, urlcolor=link,
+  pdftitle={\PropTitle}, pdfauthor={Full Name}
+}
+
+% ---------- Section styling (sans headings, TITLE CASE, thin rule) ----------
+% Keep title case. Do NOT use \scshape / \MakeUppercase here: all-caps reads dated.
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{accent}}
+  {}{0pt}{}[\vspace{2pt}{\color{rule}\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\normalfont\sffamily\normalsize\bfseries\color{ink}}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{0.75em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\lhead{\footnotesize\sffamily\color{soft}\PropShortTitle}
+\rhead{\footnotesize\sffamily\color{soft}\PropDocType}
+\cfoot{\footnotesize\sffamily\color{soft}\thepage}
+
+% ---------- Lists ----------
+\setlist[itemize]{leftmargin=1.3em, itemsep=3pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt, parsep=0pt}
+
+% ---------- Helpers: (duration) tag and TIER label ----------
+% \texorpdfstring keeps them from breaking PDF metadata in headings.
+\newcommand{\dur}[1]{\texorpdfstring{{\normalfont\footnotesize\color{soft}(#1)}}{}}
+\newcommand{\tier}[1]{\texorpdfstring{{\sffamily\footnotesize\bfseries\color{link}#1}}{}}
+
+\setlength{\parindent}{0pt}
+% \parskip controls page fit. Nudge down toward 0.30em to reclaim a few lines if the
+% document spills a little onto a near-empty last page.
+\setlength{\parskip}{0.35em}
+
+\begin{document}
+
+% ============================= TITLE =============================
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{accent} \PropTitle}\\[0.4em]
+  {\sffamily\large\color{ink} \PropSubtitle}\\[0.9em]
+  {\sffamily\normalsize\color{soft} \PropKicker}\\[1.0em]
+  {\color{rule}\rule{\textwidth}{1pt}}\\[0.7em]
+  {\normalsize \PropSpeakerLine}\\[0.35em]
+  {\footnotesize\color{soft}
+   \href{\PropLinkAUrl}{\PropLinkAText} \quad
+   \href{\PropLinkBUrl}{\PropLinkBText}}\\[0.6em]
+  {\color{rule}\rule{\textwidth}{1pt}}
+\end{center}
+
+{\small\color{soft}
+Prepared for \PropPreparedFor. \hfill \PropDate.}
+
+% ============================= GLANCE =============================
+% A five-second summary for a busy reader. Keep rows tight; edit values only.
+\section{Session at a Glance}
+
+\begin{tcolorbox}[colback=fillbox, colframe=rule, boxrule=1pt, arc=3pt,
+  left=12pt, right=12pt, top=9pt, bottom=9pt]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X@{}}
+\textbf{Format}       & FILL: length, and the concept/lab split (e.g. two-hour workshop, 60 percent concept and demo, 40 percent guided lab). \\
+\textbf{Arc}          & FILL: the one-line narrative progression (e.g. foundations, then single-node, then distributed). \\
+\textbf{Level}        & FILL: audience and assumed background. \\
+\textbf{Prerequisites}& FILL: what students need (e.g. Python and a terminal; prior ML helpful, not required). \\
+\textbf{Hands-on}     & FILL: what students actually do, on what platform. \\
+\textbf{Department needs} & FILL: the minimal ask (e.g. a projector and student laptops; no campus GPUs). \\
+\end{tabularx}
+\end{tcolorbox}
+
+% ============================= WHY =============================
+\section{Why This Session}
+
+% Para 1: the real gap this closes, felt by a student entering the field. Tie it to
+% something concrete (interviews, first-job assignments).
+% Para 2: what the session builds, framed as one continuous mental model, and the
+% hands-on payoff.
+% Para 3: credibility and grounding (handbook/repo, prior accepted venues), and how the
+% university treatment goes deeper than a conference tour.
+FILL.
+
+% ============================= OUTCOMES =============================
+\section{Learning Outcomes}
+
+By the end of the session, students will be able to:
+
+\begin{enumerate}
+  \item FILL: a concrete capability, phrased as something they can do or explain.
+  \item FILL.
+  \item FILL.
+  \item FILL.
+  \item FILL: at least one hands-on outcome (deploy / benchmark / measure something real).
+\end{enumerate}
+
+% ============================= AGENDA =============================
+% Tiered parts. Use \tier{Introductory|Intermediate|Advanced} and \dur{NN min}.
+% Drop the lab / platform bits if the format is a lecture with no hands-on.
+\section{Agenda}
+
+\subsection{Part I. FILL Title \hfill \tier{Introductory} \dur{25 min}}
+\emph{FILL: one-line format note (e.g. whiteboard and a live visualizer, no code yet).}
+\begin{itemize}
+  \item FILL bullet.
+  \item FILL bullet.
+  \item Checkpoint for the room: FILL a question that tests the core idea.
+\end{itemize}
+
+\subsection{Part II. FILL Title \hfill \tier{Intermediate} \dur{40 min}}
+\emph{FILL: one-line format note.}
+\begin{itemize}
+  \item FILL bullet.
+  \item FILL bullet.
+\end{itemize}
+\textbf{Lab (on FILL platform, live GPU).} FILL: what students launch, what they measure,
+the one variable they change, and the debrief question.
+
+\subsection{Part III. FILL Title \hfill \tier{Advanced} \dur{40 min}}
+\emph{FILL: one-line format note (e.g. concepts with a live demonstration).}
+\begin{itemize}
+  \item FILL bullet.
+  \item FILL bullet.
+  \item Live demonstration: FILL what the instructor shows that students cannot easily run themselves.
+\end{itemize}
+
+\subsection{Wrap-up and Q\&A \hfill \dur{15 min}}
+FILL: the closing threads (choices, cost, interview prep, where to go deeper).
+
+% ============================= PLATFORM =============================
+% Real GPUs, not just a shared notebook. Do not default the whole lab to Colab.
+\section{Compute and Hands-On Platform}
+
+FILL: one sentence on why real GPUs matter here.
+
+\begin{itemize}
+  \item \textbf{Primary lab: FILL (e.g. Modal).} FILL: how each student gets an ephemeral GPU with no cluster setup.
+  \item \textbf{Advanced demonstration: FILL (e.g. Lambda Cloud or a multi-GPU function).} FILL: the instructor-run multi-GPU piece.
+  \item \textbf{Fallback: Google Colab.} A no-setup path for the single-node lab only.
+\end{itemize}
+
+FILL: what students set up beforehand, what the instructor supplies 48 hours ahead, and
+that the instructor covers GPU costs.
+
+% ============================= LOGISTICS =============================
+\section{What the Department Provides}
+
+\begin{itemize}
+  \item FILL: the room / A-V ask and student laptops.
+  \item FILL: state plainly what is NOT needed (campus GPUs, cluster access, installs).
+\end{itemize}
+
+FILL: one line on class size scaling and a note that depth/timing can flex to the course.
+
+% ============================= BIO =============================
+\section{About the Instructor}
+
+FILL: a grounded third-person bio. Name the current role and company, one or two
+concrete scale figures, years of experience, mentoring, the handbook/repo, prior
+accepted venues, and (if an alum) a short "glad to give back to the program" line.
+
+\end{document}
