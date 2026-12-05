@@ -1,0 +1,69 @@
+{
+  "_comment": "Fill this in BEFORE spending money, then lock it with scripts/lock_decision_rule.py. Delete these _comment fields once filled. The point of the hash is that a reader can verify you chose these thresholds before seeing the data.",
+
+  "claim": "Nobody has measured <quantity> across <axis A> at <axis B>. We predict <direction and size of effect>.",
+  "written_on": "YYYY-MM-DD",
+  "written_by": "<name>",
+
+  "primary_metric": {
+    "name": "<e.g. cost_per_correct_answer_usd>",
+    "unit": "<e.g. USD per correct answer>",
+    "direction": "lower_is_better",
+    "_comment": "One primary metric. Multiple primary metrics means you can pick a winner after the fact, which defeats pre-registration."
+  },
+
+  "baselines": [
+    {
+      "name": "<the embarrassingly simple one>",
+      "why": "A reviewer will supply this if you don't. Include it."
+    },
+    {
+      "name": "<the current best published or deployed method>",
+      "why": "<...>"
+    }
+  ],
+
+  "held_equal": {
+    "dimension": "<cost | memory | real_bytes | GPU-seconds>",
+    "value": "<numeric>",
+    "_comment": "Equal-configuration comparisons are the most common way a result turns out to be an artifact. State what is actually held equal."
+  },
+
+  "confirm": {
+    "rule": "<e.g. primary_metric improves by >=20% vs BOTH baselines in >=5 of 7 cells>",
+    "outcome": "CONFIRMED"
+  },
+
+  "kill": {
+    "rule": "<e.g. the simple baseline comes within 5% of us in >=5 of 7 cells>",
+    "outcome": "KILLED",
+    "_comment": "This must be REACHABLE by a plausible experimental outcome. If no realistic result triggers the kill, the question is not a question. Check this explicitly before locking."
+  },
+
+  "middle": {
+    "rule": "Any outcome that is neither confirm nor kill.",
+    "outcome": "MIDDLE",
+    "report_as": "<What you will write if this happens. This is the most likely branch, so give it the most thought.>"
+  },
+
+  "cut_rule": {
+    "rule": "<When to stop expanding the grid, e.g. stop adding model sizes once two consecutive sizes agree within 3%>",
+    "_comment": "Without a cut rule, grids grow until the budget is gone."
+  },
+
+  "budget": {
+    "exp01_usd": 11,
+    "exp01_hard_stop_usd": 15,
+    "project_usd": 450,
+    "project_hard_stop_usd": 550,
+    "enforcement": "The run controller refuses to start a new stage once the guard is reached. A number in a document is not a guard.",
+    "hardware": "<e.g. 1x L40S at ~$2.40/hr on Modal>"
+  },
+
+  "analysis_preregistered": [
+    "<The exact comparison you will run, named, e.g. paired per-cell delta vs baseline A>",
+    "<Any statistical test and its parameters, chosen now>"
+  ],
+
+  "notes": "Anything read or noticed AFTER the run goes in lab-notes.md under 'read only after the fact', never here. Editing this file after locking is fine — but re-lock it, keep both hashes, and say in the notes what changed and why."
+}

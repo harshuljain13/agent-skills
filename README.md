@@ -17,7 +17,10 @@ agent-skills/
 │   ├── slm-from-scratch/        # Train a domain SLM from scratch (playbook + templates)
 │   ├── slm-training-and-data/   # Deep dive: SLM data collection/curation + training engineering
 │   ├── voice-agent/             # Build a streaming, low-latency voice agent (ASR→RAG→LLM→tools→TTS)
-│   └── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I) → milestones, evals, report
+│   ├── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I) → milestones, evals, report
+│   ├── workshop-idea-scout/     # Scout + pre-register workshop-sized research ideas (triggers → crossings → scoop search)
+│   ├── research-paper-kit/      # Turn an idea into a paper repo, paper-first, in any domain
+│   └── research-fanout/         # Orchestrate scouting + paper setup in parallel across many candidate ideas
 │
 └── skill-installer/             # CLI to install skills across AI platforms
 ```
@@ -39,6 +42,9 @@ Each skill is a `SKILL.md` file with YAML frontmatter and Markdown instructions.
 | `slm-training-and-data` | Advanced deep dive on the two hardest SLM stages: data collection/curation (sourcing, blending, tokenizer, sharded tokenization) and training engineering (DDP loop, sweeps, SFT, eval) |
 | `voice-agent` | Build a production, low-latency streaming voice agent — ASR→RAG→LLM→tools→TTS with barge-in, VAD endpointing, memory, and a first-class latency budget |
 | `applied-science-team` | Spin up a multi-agent applied-science research team (1 Chief AI Applied Scientist + 1 AS-III + 2 AS-II + 2 AS-I) that decomposes a research problem into iterative milestones, runs parallel experiment tracks, adversarially verifies results, and ships an honest report |
+| `workshop-idea-scout` | Find research ideas that are small enough to finish and cheap enough to kill — dated industry triggers → gaps stated as crossings → a dated scoop search with two risk labels → a 3-page brief → a hash-locked decision rule with a reachable kill clause and a ≤$15 first experiment. Includes the main-track escalation test |
+| `research-paper-kit` | Turn a research idea into a paper repo, paper-first: named failure mode, week-1 pre-emption check, manuscript skeleton whose visible placeholders are the experiment TODO list, and honesty rules that stop an unmeasured repo reading like a finished one |
+| `research-fanout` | Run the whole idea-to-paper funnel in parallel — fan out generators by axis family, vet every candidate with an adversarial scoop refuter *and* a practitioner skeptic, brief the survivors, then hand the chosen one to `research-paper-kit`. Stops at a human gate before anything is spent |
 
 ## Skill Installer
 
