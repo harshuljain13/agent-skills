@@ -1,0 +1,231 @@
+% Copy-ready manuscript skeleton. Compiles as-is with:
+%     tectonic -k main.tex
+%
+% Two markers carry the whole TODO list, and both must reach ZERO before
+% submission:
+%     grep -o '\\XX' main.tex | wc -l
+%     grep -o 'expect{' main.tex | wc -l
+% They render in red, so the compiled PDF shows at a glance what is still
+% unmeasured. That is the point: an unmeasured draft must look unmeasured.
+
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.85in]{geometry}
+
+% Times under whichever engine is present. A bare \usepackage{times} is a
+% pdfTeX-era package: under XeTeX/LuaTeX it silently falls back to Computer
+% Modern, so the document compiles and quietly looks wrong.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}   % or: TeX Gyre Termes, if installed
+\fi
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,allcolors=blue!60!black}
+
+% A number the experiments must produce.
+\newcommand{\XX}{\textcolor{red!70!black}{XX.X}}
+% A claim that is not yet established. Say what would establish it.
+\newcommand{\expect}[1]{\textcolor{red!70!black}{[unmeasured: #1]}}
+
+\title{\textbf{<Title: the contribution, not the method>:}\\
+<Subtitle: the mechanism, and the setting>}
+
+\author{<Authors> \quad \emph{(author list TBD)}\\
+\small <Affiliation>}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Write this FIRST and rewrite it last. If you cannot write the abstract with
+% placeholders, the paper's claim is not yet sharp enough to start.
+%
+% Shape: setting -> the dominant approach -> the structural defect you name ->
+% what you built -> what you release -> the headline numbers (as \XX) -> the
+% cost, reported honestly.
+<One sentence of setting.> We argue that the dominant approach shares a
+structural defect we call \textbf{<named failure mode>}: <one sentence, in
+mechanism terms>. Its practical symptom is the \textbf{<symptom>}: <what a user
+actually experiences>.
+
+We present <the system/method> and the design principle behind it: <one
+sentence>. We release \textbf{<benchmark>}, <N = \XX{}> items over <\XX{}>
+<units>, annotated for <what makes the headline metric computable>. Across
+<\XX{}> architectures the method reduces <failure> from \XX\% to \XX\% while
+\expect{direction and size of the cost on the competing metric}. Ablations
+isolate each component: removing <X> costs \XX{} points. We report the cost
+honestly: \XX{} ms, \XX{} tokens per operation, \XX{} <storage> per <unit>.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+% Paragraph 1: the setting, concretely. A real scenario, not an abstraction.
+% Paragraph 2: the standard toolkit, cited generously and fairly.
+% Paragraph 3: the representational/structural choice they share.
+% Paragraph 4: a WORKED EXAMPLE where that choice fails silently. This is the
+%              paragraph the reader remembers -- make it specific and concrete.
+% Paragraph 5: name the failure mode in bold. Define it.
+
+\paragraph{What we are not claiming.}
+% Mandatory. Name the prior art that already established your formalism, adopt
+% its vocabulary unchanged, and state that your contribution is the application
+% and the measurement. Reviewers who know an older literature are unforgiving
+% about reinvention dressed as novelty.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{<Failure mode>, named and measured.} <Metric + annotation
+protocol that separates it from the ordinary error it resembles.>
+\item \textbf{<The method>}, with <N> stated design principles.
+\item \textbf{<Benchmark>}, <what makes its annotation unusual>.
+\item \textbf{<Comparison + ablations + cost model>}.
+\item \textbf{<Deployment / propagation finding>}.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+% One subsection per pillar. Each needs at least one sentence of the form
+% "X does not do Y". The pre-emption delta paragraphs are MANDATORY and go
+% here -- write them in week 1, not week 9.
+
+\subsection{<Pillar 1>}
+\expect{delta paragraph vs <closest work>: what they did and did not do}
+
+\subsection{<Pillar 2 -- the older literature you are adopting from>}
+% Say plainly that you take the formalism from here and are not extending it.
+
+\section{Problem Formulation}
+\label{sec:formulation}
+% Formalise the failure mode. The definition must distinguish it from its
+% honest neighbour, e.g. "retrieving X is legitimate; ASSERTING X is the
+% failure" -- otherwise the metric degenerates into a proxy for ordinary error.
+\[
+  \text{<failure>}(q) \iff \exists\, a \in A(q) : \text{<the condition>}
+\]
+
+\section{Method}
+\label{sec:method}
+\subsection{Design principles}
+\begin{description}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,style=unboxed]
+\item[P1. <Principle>.] <Why. Each principle should map to an ablation row.>
+\item[P2. <Principle>.] <...>
+\end{description}
+
+\subsection{<Core mechanism>}
+\subsection{<Policies / variants compared>}
+% Include one variant that games the headline metric while being useless
+% (hedge-everything, abstain-always). It proves the gain is the mechanism and
+% not caution, and it is the first thing a reviewer probes.
+
+\section{<Benchmark>}
+\label{sec:benchmark}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Class & What it tests & $n$ \\
+\midrule
+<class> & <capability isolated> & \XX \\
+\bottomrule
+\end{tabular}
+\caption{Evaluation classes.}
+\end{table}
+
+\paragraph{Splits.} \XX/\XX/\XX, split by <subject, never by item>. Frozen at
+<date/milestone> and not used for tuning, prompt selection or thresholds.
+\expect{inter-annotator agreement on the hardest classes}
+
+\section{Experimental Setup}
+\label{sec:setup}
+\paragraph{Systems.} % Give every baseline its best shot. A strawman is worth nothing.
+\paragraph{Ablations.} % One per design principle; each removes exactly one thing.
+\paragraph{Metrics.} % Paired metrics stay paired. Say which component produced each number.
+\paragraph{Protocol.} <N> seeds, bootstrap 95\% CIs ($B=2000$) on every
+headline number.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Primary $\uparrow$ & \textbf{<Failure> $\downarrow$} & <Sec.> $\uparrow$ & <Paired-a> $\uparrow$ & <Paired-b> $\downarrow$ \\
+\midrule
+<floor baseline>   & \XX & \XX & \XX & \XX & \XX \\
+<strong baseline>  & \XX & \XX & \XX & \XX & \XX \\
+<ours>             & \XX & \XX & \XX & \XX & \XX \\
+\bottomrule
+\end{tabular}
+\caption{Main comparison, frozen test split, <N> seeds. <Paired-a> and
+<Paired-b> are reported together; neither is interpretable alone.}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & \textbf{<Failure> $\downarrow$} & $\Delta$ \\
+\midrule
+Full system      & \XX & --- \\
+$-$ <component>  & \XX & \XX \\
+\bottomrule
+\end{tabular}
+\caption{Ablations. Each row removes one component.}
+\end{table}
+
+\paragraph{<Headline finding>.}
+\expect{the comparison that carries the paper}
+% State the mechanism you PREDICT, and the observation that would falsify it.
+% Predicting in advance is what makes the result interpretable rather than a
+% story fitted afterwards.
+
+\section{Failure Taxonomy}
+\label{sec:taxonomy}
+% Every category needs at least one quoted example in the final paper.
+\begin{description}[leftmargin=1.2em,itemsep=1pt,topsep=2pt,style=unboxed]
+\item[<Category>.] <Definition.> \XX{} cases.
+\end{description}
+
+\section{Limitations}
+\label{sec:limitations}
+% Honestly, not as a formality. Include the one that costs you something.
+% Pre-commit here: if the result is negative, what argument does the paper
+% become? Decide it now, so the framing is a plan and not a rescue.
+
+\section{Ethics}
+\label{sec:ethics}
+% Where humans are involved: data provenance, consent, de-identification,
+% what the system deliberately refuses to do, and why that boundary is
+% enforced in code rather than in a prompt.
+
+\section{Conclusion}
+\expect{written last, from measured results}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Full Schema}\label{app:schema}
+\expect{generated from the code; keep in sync}
+\section{Metric Definitions}\label{app:metrics}
+\expect{one subsection per metric: exact formula + the function implementing it}
+\section{Full Results with CIs}\label{app:full}
+\expect{generated from results/*/metrics.csv}
+
+\end{document}
