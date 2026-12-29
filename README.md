@@ -20,7 +20,10 @@ agent-skills/
 │   ├── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I) → milestones, evals, report
 │   ├── workshop-idea-scout/     # Scout + pre-register workshop-sized research ideas (triggers → crossings → scoop search)
 │   ├── research-paper-kit/      # Turn an idea into a paper repo, paper-first, in any domain
-│   └── research-fanout/         # Orchestrate scouting + paper setup in parallel across many candidate ideas
+│   ├── research-fanout/         # Orchestrate scouting + paper setup in parallel across many candidate ideas
+│   ├── blind-review-panel/      # N independent blind reviewers in parallel child sessions + area-chair meta-review
+│   ├── venue-scan/              # Systematic venue scan, official pages only, archival-status traps
+│   └── venue-selection-report/  # Venue strategy report artifact (comparison table, charts, playbook)
 │
 └── skill-installer/             # CLI to install skills across AI platforms
 ```
@@ -44,6 +47,9 @@ Each skill is a `SKILL.md` file with YAML frontmatter and Markdown instructions.
 | `applied-science-team` | Spin up a multi-agent applied-science research team (1 Chief AI Applied Scientist + 1 AS-III + 2 AS-II + 2 AS-I) that decomposes a research problem into iterative milestones, runs parallel experiment tracks, adversarially verifies results, and ships an honest report |
 | `workshop-idea-scout` | Find research ideas that are small enough to finish and cheap enough to kill — dated industry triggers → gaps stated as crossings → a dated scoop search with two risk labels → a 3-page brief → a hash-locked decision rule with a reachable kill clause and a ≤$15 first experiment. Includes the main-track escalation test |
 | `research-paper-kit` | Turn a research idea into a paper repo, paper-first: named failure mode, week-1 pre-emption check, manuscript skeleton whose visible placeholders are the experiment TODO list, and honesty rules that stop an unmeasured repo reading like a finished one |
+| `blind-review-panel` | Evaluate a paper with N independent blind reviewers in parallel child sessions — anonymous PDF only, venue-relevant personas, structured scores + acceptance-odds, verified citations, area-chair meta-review |
+| `venue-scan` | Systematic venue scan across AI/ML, IR/data, NLP and health informatics clusters — official current-year pages only, per-venue deadlines/tracks/page limits/archival status, and the archival-workshop prior-publication traps |
+| `venue-selection-report` | Produce the venue strategy report artifact — master comparison table with per-reviewer score columns, prestige-vs-odds chart, per-venue deep dives, submission playbook with traps-to-avoid |
 | `research-fanout` | Run the whole idea-to-paper funnel in parallel — fan out generators by axis family, vet every candidate with an adversarial scoop refuter *and* a practitioner skeptic, brief the survivors, then hand the chosen one to `research-paper-kit`. Stops at a human gate before anything is spent |
 
 ## Skill Installer

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  Venue Selection Report — skeleton template.
+  Structure reference only. Never copy content from a filled-in report:
+  venue facts go stale in weeks. Every fact in a new report is re-verified
+  or carries a stale label. Odds columns are judgment, not measurement —
+  keep the disclaimer visible.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venue Strategy — {PAPER TITLE}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  th { background: #f4f4f4; }
+  tr.recommended { background: #e8f5e9; }
+  tr.backup { background: #fff8e1; }
+  tr.rejected { background: #fafafa; color: #888; }
+  .safe { color: #2e7d32; font-weight: 600; }
+  .committing { color: #c62828; font-weight: 600; }
+  .unknown { color: #e65100; font-weight: 600; }
+  .disclaimer { background: #fff3e0; border-left: 4px solid #fb8c00; padding: 0.75rem 1rem; margin: 1rem 0; }
+  .tab { display: inline-block; padding: 6px 12px; cursor: pointer; border: 1px solid #ddd; border-bottom: none; }
+  .tabpanel { border: 1px solid #ddd; padding: 1rem; }
+</style>
+</head>
+<body>
+
+<h1>Venue strategy — {PAPER TITLE}</h1>
+<p>Generated {DATE}. Facts verified against official venue pages on the dates noted per row.
+Acceptance-odds columns are the blind panel's <strong>judgment, not measurement</strong> —
+use them to compare options, never quote them as probabilities.</p>
+
+<h2>1. Master comparison</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Venue</th><th>Track</th><th>Deadline (tz)</th><th>Pages</th><th>CORE</th>
+      <th>Archival verdict</th><th>Fit</th>
+      <th>R1</th><th>R2</th><th>R3</th><th>Mean odds</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- one row per venue; class recommended/backup/rejected; rejected rows stay visible with the reason -->
+    <tr class="recommended">
+      <td>{VENUE}</td><td>{track}</td><td>{deadline + tz}</td><td>{pages}</td><td>{rank + year}</td>
+      <td class="safe">SAFE</td><td>{A/B/C}</td>
+      <td>{r1%}</td><td>{r2%}</td><td>{r3%}</td><td>{mean%}</td>
+    </tr>
+  </tbody>
+</table>
+<p>Archival verdicts: <span class="safe">SAFE</span> non-archival, main track preserved ·
+<span class="committing">COMMITTING</span> archival, counts as prior publication ·
+<span class="unknown">UNKNOWN</span> must verify before accepting.</p>
+
+<h2>2. Prestige vs odds</h2>
+<!-- scatter: x = prestige tier, y = estimated acceptance odds, color = deadline proximity.
+     Render with whatever charting the artifact kit provides; one point per venue. -->
+<div id="prestige-odds-chart">{CHART}</div>
+
+<h2>3. Per-venue deep dives</h2>
+<!-- one tab per shortlisted venue: verified facts + source URLs + verification dates,
+     fit paragraph, reviewer excerpts, next actions with dates.
+     Unverified facts listed at the TOP of each tab, labeled. -->
+<div id="deepdives">{TABS}</div>
+
+<h2>4. Submission playbook</h2>
+<div class="disclaimer">
+  <strong>Traps to avoid for this paper</strong>
+  <ul>
+    <li>Workshop archival status answered per workshop BEFORE anything is submitted anywhere.</li>
+    <li>Anonymity: check preprint / deployed system / repo visibility against the target's blind policy.</li>
+    <li>One venue at a time — formal written withdrawal before the next submission.</li>
+    <li>Page-limit and format compliance re-checked against the live CFP, not this report.</li>
+    <li>Rebuttal format of the first target known, so the fix list tags rebuttal-defensible items correctly.</li>
+  </ul>
+</div>
+<ol>
+  <!-- the ladder in submission order, each rung priced in elapsed time;
+       then dates working backwards from the first deadline -->
+  <li>{RUNG 1: venue, expected elapsed cost, on-reject action}</li>
+</ol>
+
+<p><em>The report recommends; the decision is the author's. End of report — the open question
+is: {THE ONE DECISION QUESTION}.</em></p>
+
+</body>
+</html>
