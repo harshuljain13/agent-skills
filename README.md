@@ -17,13 +17,14 @@ agent-skills/
 │   ├── slm-from-scratch/        # Train a domain SLM from scratch (playbook + templates)
 │   ├── slm-training-and-data/   # Deep dive: SLM data collection/curation + training engineering
 │   ├── voice-agent/             # Build a streaming, low-latency voice agent (ASR→RAG→LLM→tools→TTS)
-│   ├── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I) → milestones, evals, report
-│   ├── workshop-idea-scout/     # Scout + pre-register workshop-sized research ideas (triggers → crossings → scoop search)
-│   ├── research-paper-kit/      # Turn an idea into a paper repo, paper-first, in any domain
-│   ├── research-fanout/         # Orchestrate scouting + paper setup in parallel across many candidate ideas
-│   ├── research-blind-review-panel/ # N independent blind reviewers in parallel child sessions + area-chair meta-review
-│   ├── research-venue-scan/         # Systematic venue scan, official pages only, archival-status traps
-│   └── research-venue-selection-report/ # Venue strategy report artifact (comparison table, charts, playbook)
+│   └── research/                # Research paper lifecycle skills (idea → repo → review → venue)
+│       ├── workshop-idea-scout/     # Scout + pre-register workshop-sized research ideas
+│       ├── applied-science-team/    # Multi-agent research org (Chief + AS-III/II/I)
+│       ├── research-paper-kit/      # Turn an idea into a paper repo, paper-first
+│       ├── research-fanout/         # Orchestrate scouting + paper setup in parallel across many ideas
+│       ├── research-blind-review-panel/  # N independent blind reviewers in parallel child sessions
+│       ├── research-venue-scan/          # Systematic venue scan, official pages only, archival traps
+│       └── research-venue-selection-report/  # Venue strategy report artifact
 │
 └── skill-installer/             # CLI to install skills across AI platforms
 ```

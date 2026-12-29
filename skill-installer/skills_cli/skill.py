@@ -78,10 +78,18 @@ def discover_skills(skills_dir: Path) -> list[Skill]:
     skills: list[Skill] = []
     if not skills_dir.exists():
         return skills
-    for entry in sorted(skills_dir.iterdir()):
-        if entry.is_dir() and (entry / "SKILL.md").exists():
-            try:
-                skills.append(Skill.from_path(entry))
-            except Exception as exc:
-                print(f"[warn] Skipping {entry.name}: {exc}")
+    def scan(directory: Path, depth: int) -> None:
+        for entry in sorted(directory.iterdir()):
+            if not entry.is_dir():
+                continue
+            if (entry / "SKILL.md").exists():
+                try:
+                    skills.append(Skill.from_path(entry))
+                except Exception as exc:
+                    print(f"[warn] Skipping {entry.name}: {exc}")
+            elif depth < 2:
+                # grouping folder (e.g. skills/research/) — look one level deeper
+                scan(entry, depth + 1)
+
+    scan(skills_dir, 0)
     return skills
