@@ -71,6 +71,27 @@ and verification dates, the fit paragraph, the relevant reviewer excerpts (what 
 persona would say about THIS paper at THIS venue), and the exact next actions with
 dates. Facts that couldn't be verified are listed at the top, labeled — not buried.
 
+## Merging multiple evidence rounds
+
+Real projects accumulate panels over time: a first quick venue panel, then deep
+specialist reviewers, sometimes a venue-neutral panel. Do not flatten them into
+one number — present evidence in labeled layers in the master table (e.g. one
+column group per panel, with the panel name and date in the header), because
+panels differ in instructions (audit-assumed vs as-written), paper version, and
+reviewer personas, and mixing them silently fabricates precision. Where two
+panels disagree on the same venue, show both numbers and say why they differ —
+the disagreement is usually the most informative cell in the matrix (e.g. a
+venue-specific panel scoring lower than a venue-neutral one reveals fit problems,
+not paper problems).
+
+## Verbatim rationale appendix
+
+After the deep-dive pages, include the reviewers' verbatim rationales per venue,
+labeled by persona. The matrix compresses judgment into numbers; the rationale
+text is where the decision-relevant reasoning lives (which weakness dominates,
+what would change the score). Compress it and the artifact becomes a false
+precision machine.
+
 ### 4. Submission playbook
 
 The operational section, in submission order:
