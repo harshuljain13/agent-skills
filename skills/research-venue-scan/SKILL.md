@@ -1,5 +1,5 @@
 ---
-name: venue-scan
+name: research-venue-scan
 description: >
   Systematically scan candidate venues for a research paper across field clusters
   (AI/ML, IR/data, NLP, health informatics), checking each venue's OFFICIAL current-year

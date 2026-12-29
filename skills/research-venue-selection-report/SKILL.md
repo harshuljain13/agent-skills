@@ -1,5 +1,5 @@
 ---
-name: venue-selection-report
+name: research-venue-selection-report
 description: >
   Produce the venue strategy report artifact for a paper: a master comparison table
   with per-reviewer/per-criterion score columns, prestige-vs-odds charts, per-reviewer
@@ -7,7 +7,7 @@ description: >
   a venue scan and/or review panel are done and Harshul wants the decision document:
   "write the venue report", "venue strategy", "compare the venues in one place",
   "where do we submit, show me", "make the venue decision artifact". This skill is the
-  REPORTING layer over `venue-scan` (facts) and `blind-review-panel` (acceptance-odds
+  REPORTING layer over `research-venue-scan` (facts) and `research-blind-review-panel` (acceptance-odds
   judgment) — it owns none of the underlying method, only the artifact structure.
   Neither external reference collection (askyazi research-skills, RPL lifecycle skills)
   covers a decision-grade report artifact; their venue skills stop at the shortlist.
@@ -25,8 +25,8 @@ is a lie waiting to be acted on.
 
 ## Inputs
 
-- The `venue-scan` output: verified per-venue facts with sources.
-- The `blind-review-panel` output (if run): per-reviewer acceptance-probability
+- The `research-venue-scan` output: verified per-venue facts with sources.
+- The `research-blind-review-panel` output (if run): per-reviewer acceptance-probability
   estimates, restated as judgment not measurement.
 - The paper's profile: contribution type, timeline, existing or planned workshop
   versions.

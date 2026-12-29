@@ -1,5 +1,5 @@
 ---
-name: blind-review-panel
+name: research-blind-review-panel
 description: >
   Evaluate a paper with a panel of N INDEPENDENT blind reviewers running in parallel
   child sessions, then synthesize with an area-chair meta-review. Use whenever Harshul

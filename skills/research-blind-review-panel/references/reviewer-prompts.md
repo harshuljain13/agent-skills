@@ -1,6 +1,6 @@
 # Reviewer packet template and persona library
 
-Copy-ready material for `blind-review-panel`. Use close to verbatim — the anti-
+Copy-ready material for `research-blind-review-panel`. Use close to verbatim — the anti-
 fabrication constraints are the point.
 
 ## Packet template
